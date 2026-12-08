@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML/JavaScriptカレンダーに「Holidays JP API 」で祝日表示。AIツールChatGPT、Copilotで作成。 - 晴歩雨描</title>
+<title>HTML/JavaScriptカレンダーに「Holidays JP API 」で祝日表示。AIツールChatGPT、Copilotで作成。カレンダー1か月A4横印刷用も作成。 - 晴歩雨描</title>
 <link rel="stylesheet" href="../../../../style.css">
 </head>
 <body>
-<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>HTML/JavaScriptカレンダーに「Holidays JP API 」で祝日表示。AIツールChatGPT、Copilotで作成。</h1><p class="meta">2024-12-23 · <a href="../../../../category/c13.html">ホームページ、Web作成</a> <a href="../../../../category/c42.html">＜AI＞</a></p><div class="entry-body"><p>先程、JavaScriptでシンプルなHTMLカレンダーを作成した。</p>
+<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>HTML/JavaScriptカレンダーに「Holidays JP API 」で祝日表示。AIツールChatGPT、Copilotで作成。カレンダー1か月A4横印刷用も作成。</h1><p class="meta">2024-12-23 · <a href="../../../../category/c13.html">ホームページ、Web作成</a> <a href="../../../../category/c42.html">＜AI＞</a></p><div class="entry-body"><p>先程、JavaScriptでシンプルなHTMLカレンダーを作成した。</p>
 <p><a class="link-card has-thumb" href="093802.html"><span class="lc-body"><span class="lc-title">JavaScriptで、シンプルなHTMLカレンダーを作成。AIツールCopilotで作成。</span><span class="lc-desc">以前に、PHPでHTMLカレンダーを作成した。 今回、JavaScriptで、シンプルなHTMLカレンダーを作成。 JavaScriptを使…</span><span class="lc-site">晴歩雨描 · <time>2024-12-23</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241223/20241223092959.jpg" alt="" loading="lazy"></span></a></p>
 <p>これは、祝日表示対応していない。</p>
 <p>これに、祝日表示を追加した。「Google Calendar API 」を使う方法もあるが、Google API KEYが必要だし、大晦日なども祝日扱いになってしまうので、問題がある。</p>
@@ -44,12 +44,13 @@
 <p><a href="https://ok2nd.github.io/tool/calendar/month-holidays-chatgpt.html" target="_blank">https://ok2nd.github.io/tool/calendar/month-holidays-chatgpt.html</a></p>
 <p><a href="https://ok2nd.github.io/tool/calendar/month-holidays-chatgpt.html?y=2025&amp;m=2" target="_blank">https://ok2nd.github.io/tool/calendar/month-holidays-chatgpt.html?y=2025&amp;m=2</a></p>
 <p><a href="https://ok2nd.github.io/tool/calendar/month-holidays-copilot.html?y=2025&amp;m=2" target="_blank">https://ok2nd.github.io/tool/calendar/month-holidays-copilot.html?y=2025&amp;m=2</a></p>
-<p><img style="border: 1px #000 solid;" src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241223/20241223120707.jpg" width="789" height="412" loading="lazy" title="" class="hatena-fotolife" itemprop="image" /></p>
-<p>Copilot版をベースに、A4横印刷用も作成。</p>
+<p><img style="border: 1px #000 solid;" src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241223/20241223120707.jpg" width="789" height="412" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p>Copilot版をベースに、<em>1か月A4横印刷用にデザインを調整したバージョンも作成。</em></p>
 <p>日付枠が4行、5行、6行で&lt;td&gt;の高さを変えるように調整。</p>
+<p><a href="https://ok2nd.github.io/tool/calendar/month-holidays-print.html" target="_blank">https://ok2nd.github.io/tool/calendar/month-holidays-print.html</a></p>
 <p><a href="https://ok2nd.github.io/tool/calendar/month-holidays-print.html?y=2025&amp;m=2" target="_blank">https://ok2nd.github.io/tool/calendar/month-holidays-print.html?y=2025&amp;m=2</a></p>
 <p>≪ 印刷例 ≫</p>
-<p><img style="border: 1px #000 solid;" src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241231/20241231170210.jpg" width="1200" height="848" loading="lazy" title="" class="hatena-fotolife" itemprop="image" /></p>
+<p><img style="border: 1px #000 solid;" src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241231/20241231170210.jpg" width="1200" height="848" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
 <p>≪ ChatGPT版（印刷用でない）ソースコード ：month-holidays-chatgpt.html≫</p>
 <pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
@@ -347,6 +348,7 @@ document.addEventListener('DOMContentLoaded', init);
 </pre>
 <p><span style="color: #dd830c;">※ 12か月カレンダーは以下。（↓）</span></p>
 <p><a class="link-card has-thumb" href="../../../2025/01/26/085411.html"><span class="lc-body"><span class="lc-title">JavaScriptで、HTML12か月カレンダーを作成。ChatGPTで作成。</span><span class="lc-desc">今まで、HTMLカレンダーをいくつか作成してきた。 ≪ PHPで作成したカレンダー≫ ≪ JavaScriptで作成した1か月カレンダー ≫…</span><span class="lc-site">晴歩雨描 · <time>2025-01-26</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20250126/20250126084550.png" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../../2026/12/02/212643.html"><span class="lc-body"><span class="lc-title">HTML/JavaScript）1か月A4横印刷用カレンダーのおしゃれなデザイン版を複数作成。</span><span class="lc-desc">以前に、HTML/JavaScriptで、 カレンダー1か月A4横印刷用 を作成した。このカレンダーのデザインをおしゃれ（？）に変えたバージ…</span><span class="lc-site">晴歩雨描 · <time>2026-12-02</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261202/20261202210837.png" alt="" loading="lazy"></span></a></p>
 <p><a class="link-card has-thumb" href="../22/085926.html"><span class="lc-body"><span class="lc-title">Google Calendar API）HTMLカレンダーの七五三やクリスマスが祝日扱いに。</span><span class="lc-desc">以前、シンプルなHTMLカレンダーを作成した。 Google Calendar API を使って、祝日表示できるようにした。 Google …</span><span class="lc-site">晴歩雨描 · <time>2024-12-22</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241222/20241222084003.jpg" alt="" loading="lazy"></span></a></p>
 <p><a class="link-card has-thumb" href="../../11/16/141613.html"><span class="lc-body"><span class="lc-title">AI検索エンジン「Google Gemini」「Perplexity」「Genspark」「Felo」「Microsoft Copilot」「リートン」「ChatGPT」のプログラム作成能力を試した。Web（JavaScript）でモノクロ画像変換。</span><span class="lc-desc">最近、無料で使えるAI検索エンジンが増えてきた。 「 Google Gemini 」「 Perplexity 」「 Genspark 」「 …</span><span class="lc-site">晴歩雨描 · <time>2024-11-16</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241116/20241116135204.png" alt="" loading="lazy"></span></a></p>
 <p><a class="link-card has-thumb" href="../../03/30/105057.html"><span class="lc-body"><span class="lc-title">JavaScript）無料で使えるAIツール Gemini、ChatGPT、Copilot、リートンでプログラム作成（コード生成）能力を比較。</span><span class="lc-desc">昨日、無料で使えるAIツール Gemini 、 ChatGPT 、 Copilot 、 リートン に同じ質問をして回答を比較してみた。 今回…</span><span class="lc-site">晴歩雨描 · <time>2024-03-30</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20240329/20240329223202.png" alt="" loading="lazy"></span></a></p>

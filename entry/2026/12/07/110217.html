@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上下左右の境界線で模様が途切れない「シームレスパターン」デザインの図柄を生成AIに描かせてみた。○Grok、○Meta AI、◎Claude、×Gemini、×CharGPT。 - 晴歩雨描</title>
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>上下左右の境界線で模様が途切れない「シームレスパターン」デザインの図柄を生成AIに描かせてみた。○Grok、○Meta AI、◎Claude、×Gemini、×CharGPT。</h1><p class="meta">2026-12-07 · <a href="../../../../category/c5.html">アート・美術</a> <a href="../../../../category/c42.html">＜AI＞</a></p><div class="entry-body"><p>「<em>シームレスパターン（Seamless Pattern）</em>」デザインの図柄を生成AIに描かせてみた。</p>
+<p>「シームレスパターン」とは、上下左右の境界線が途切れず、縦横に並べて繰り返してもつなぎ目（シーム＝縫い目・境界）が目立たない繰り返し模様。</p>
+<p>他にも、以下のような言い方をする。</p>
+<ul>
+<li><em>リピートパターン（Repeat Pattern）</em>：繰り返し配置できる模様</li>
+<li><em>タイルパターン（Tileable Pattern）</em>：上下左右に敷き詰められる模様</li>
+<li><em>シームレステクスチャ（Seamless Texture）</em>：継ぎ目が目立たない画像・テクスチャ</li>
+</ul>
+<p>生成AI「<em>Gemini</em>」「<em>CharGPT</em>」「<em>Grok</em>」「<em>Meta AI</em>」「<em>Claude</em>」に描かせてみた。</p>
+<p>「<em>Gemini</em>」は個別の図柄を生成できないし、枠が付くなど、デザイン的にも出来が悪い。<br>「<em>CharGPT</em>」も図柄の切れ目にはっきりとした線が入るなど、デザイン的にもお粗末だった。<br>「<em>Grok</em>」がデザインの出来栄えもよく、今回の検証の結果としては一番出来が良かった。ただし、微妙に上下左右の境界線が繋がっていないなど、残念な部分もあった。<br>「<em>Meta AI</em>」は、余白が大きい細かい図柄のデザインで、境界線のずれが目立ちにくい。境界線が目立ちにくいデザインでごまかしているとも言える。<br>「<em>Claude</em>」は、境界線で模様が途切れにくいシンプルなデザインで無難にまとめてきた。追加で依頼したら、少し複雑なパターンが生成された。境界線で模様が途切れていない正しく「シームレスパターン」な図柄が生成された。<br><span style="color: rgb(221, 131, 12);">※ 「<em>Claude</em>」で画像生成できると思っていなかった。その点をClaudeに聞いたら、次のような回答が返ってきた。『厳密には、Claudeは画像生成AI(文章から絵を作るタイプ)ではありません。今回の画像は、私がPythonのコードを書いて実行し、図形を計算して描いたものです。葉っぱの曲線、キノコの傘、貝の扇形といったモチーフを、座標と色を指定した描画命令で組み立てています。そのため、写真のようなリアルな絵や、細かい質感のあるイラストは作れません。今回のようなフラットでベクター風のデザインや、幾何学的なパターン、グラフ、図解は得意です。』なお、「<em>Claude</em>」では、生成AIとは違う古典的手法（ノイズ除去、アンシャープマスク、コントラストと彩度の調整）で、写真の画質向上は図れるらしい。</span></p>
+<p>出来栄えがまあまあの図柄をサンプルとして載せた。GeminiやCharGPTのサンプルは載せてない。</p>
+<p>以下のサンプルで、リンクしているHTMLページでは、背景として図柄を並べている。図柄がきれいに繋がっていないものもある。</p>
+<pre>&lt;style&gt;
+body {
+	margin: 0;
+	background-image: url("grok/seamless-1.jpg");
+	background-size: 512px 512px;
+}
+&lt;/style&gt;</pre>
+<h4 id="-Grok">■ Grok</h4>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/grok-1.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/grok-1.html</a></p>
+<p>※ 上下が繋がってない。</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102412.jpg" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/grok-2.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/grok-2.html</a></p>
+<p>※ 上下が繋がってないところもあるが目立たない。</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102444.jpg" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/grok-3.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/grok-3.html</a></p>
+<p>※ 左右が微妙にずれているが目立たない。</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102455.jpg" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/grok-4.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/grok-4.html</a></p>
+<p>※ 上下が微妙にずれているが、目立ちにくい。</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102505.jpg" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/grok-5.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/grok-5.html</a></p>
+<p>※ 図柄はきれいだが、上下の境界線のずれの線が目立つ。</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102514.jpg" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<h4 id="-Meta-AI">■ Meta AI</h4>
+<p>※ 「Meta AI」は、余白が大きい細かい図柄のデザインで、境界線のずれが目立ちにくい。</p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/meta-ai-1.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/meta-ai-1.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102553.jpg" width="1200" height="1200" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/meta-ai-2.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/meta-ai-2.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102604.jpg" width="1200" height="1200" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/meta-ai-3.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/meta-ai-3.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102612.jpg" width="1200" height="1200" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/meta-ai-4.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/meta-ai-4.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207102622.png" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<h4 id="-Claude">■ Claude</h4>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/claude-1.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/claude-1.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207111915.png" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/claude-2.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/claude-2.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207111925.png" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/claude-3.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/claude-3.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207111936.png" width="1024" height="1024" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p>※ 追加で、「もっと自然の素材を入れた複雑な図柄を生成できませんか？」と依頼したら、以下のような図柄が生成された。期待したのとは違う派手目なデザインだが、境界線で模様が途切れない、正しく「シームレスパターン」な図柄が生成された。</p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/claude-4.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/claude-4.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207113826.png" width="1200" height="1200" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/claude-5.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/claude-5.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207113853.jpg" width="1200" height="1200" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a href="https://ok2nd.github.io/tool/seamless-pattern/claude-6.html" target="_blank">https://ok2nd.github.io/tool/seamless-pattern/claude-6.html</a></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207113902.jpg" width="1200" height="1200" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a class="link-card has-thumb" href="153057.html"><span class="lc-body"><span class="lc-title">「江戸小紋（東京染小紋）」にできそうな「シームレスパターン」の図柄をClaudeで作成。</span><span class="lc-desc">先ほど、「 シームレスパターン 」デザインの図柄を生成AIに描かせてみた。 生成AI「 Claude 」は、画像生成はできないと思っていたが…</span><span class="lc-site">晴歩雨描 · <time>2026-12-07</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207151343.png" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="172728.html"><span class="lc-body"><span class="lc-title">「江戸小紋（東京染小紋）」にできそうな「シームレスパターン」の野鳥（シマエナガ、カワセミ、ミソサザイ、ミユビシギ）図柄をClaudeで作成。</span><span class="lc-desc">先ほど、「 江戸小紋（東京染小紋） 」にできそうな「 シームレスパターン 」の図柄を Claude で作成した。 今回、 野鳥 の図柄で作成…</span><span class="lc-site">晴歩雨描 · <time>2026-12-07</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261207/20261207172137.png" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../02/212643.html"><span class="lc-body"><span class="lc-title">HTML/JavaScript）1か月A4横印刷用カレンダーのおしゃれなデザイン版を複数作成。</span><span class="lc-desc">以前に、HTML/JavaScriptで、 カレンダー1か月A4横印刷用 を作成した。このカレンダーのデザインをおしゃれ（？）に変えたバージ…</span><span class="lc-site">晴歩雨描 · <time>2026-12-02</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261202/20261202210837.png" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../05/01/221559.html"><span class="lc-body"><span class="lc-title">画像生成AI）ChatGPT Images 2.0）バースデーカード作成。デザイン自由自在。もう素材検索は不要。</span><span class="lc-desc">画像生成AI「ChatGPT Images 2.0」で、色々試している。 今回、「ChatGPT Images 2.0」にバースデーカードを…</span><span class="lc-site">晴歩雨描 · <time>2026-05-01</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260501/20260501215600.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card" href="https://ok2nd.github.io/tool/2nd-art/p1.html" target="_blank" rel="noopener noreferrer"><span class="lc-body"><span class="lc-title">8cm×12cmの小さなアート</span><span class="lc-desc">mini art</span><span class="lc-site">ok2nd.github.io</span></span></a></p></div></article>
+</body>
+</html>

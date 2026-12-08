@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome拡張機能：ブラウザに表示されている文字列をHTMLタグを含めてクリップボードにコピーする。 - 晴歩雨描</title>
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>Chrome拡張機能：ブラウザに表示されている文字列をHTMLタグを含めてクリップボードにコピーする。</h1><p class="meta">2026-11-24 · <a href="../../../../category/c8.html">コンピュータ</a> <a href="../../../../category/c13.html">ホームページ、Web作成</a></p><div class="entry-body"><p>Chrome拡張機能を作成した。Claudeで作成。</p>
+<p><em>ブラウザに表示されている文字列を、HTMLタグを含めてクリップボードにコピーする拡張機能。</em></p>
+<h5 id="-作成したChrome拡張機能ファイル">■ 作成したChrome拡張機能ファイル</h5>
+<p><em>「copy-html-extension」フォルダ</em></p>
+<ul>
+<li>manifest.json</li>
+<li>content.js</li>
+<li>background.js</li>
+<li>icons フォルダ</li>
+</ul>
+<h5 id="-インストール手順">■ インストール手順</h5>
+<ol>
+<li>Chrome で <em>chrome://extensions</em> を開く。</li>
+<li>右上の「<em>デベロッパー モード</em>」をオンにする。</li>
+<li>「<em>パッケージ化されていない拡張機能を読み込む</em>」を選ぶ。<br><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261124/20261124083722.png" width="774" height="137" loading="lazy" title="" class="hatena-fotolife" itemprop="image" style="border: 1px #000 solid;"></li>
+<li>作成した「<em>copy-html-extension</em>」フォルダを選択する。<br><em><span style="color: rgb(255, 0, 0);">※ このフォルダは削除や移動をしてはいけない。</span></em></li>
+</ol>
+<h5 id="-使い方">■ 使い方</h5>
+<p>拡張機能アイコンをクリックすると、HTMLコピーの ON / OFF が切り替わりる。ON のときはアイコンに赤い「HTML」バッジが出る。</p>
+<p>「HTML」バッジが出ている状態で、Ctrl＋Cで、HTMLタグ含めてコピーされる。</p>
+<p><img style="border: 1px #000 solid;" src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261124/20261124091938.png" width="253" height="47" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<h5 id="-作成したChrome拡張機能">■ 作成したChrome拡張機能</h5>
+<p>【manifest.json】</p>
+<pre>{
+  "manifest_version": 3,
+  "name": "HTML Copy Toggle",
+  "version": "1.0.1",
+  "description": "選択範囲をコピーするとき、HTMLタグ付きでクリップボードに入れる。通常コピーとワンクリックで切り替え。",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "HTMLコピー: OFF（クリックで切替）",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "toggle-html-copy": {
+      "suggested_key": { "default": "Alt+Shift+H", "mac": "Alt+Shift+H" },
+      "description": "HTMLコピーのON/OFFを切り替え"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["&lt;all_urls&gt;"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
+</pre>
+<h5 id="contentjs">【content.js】</h5>
+<pre>(() =&gt; {
+  const KEY = "htmlMode";
+  let htmlMode = false;
+
+  chrome.storage.local.get(KEY).then((r) =&gt; { htmlMode = !!r[KEY]; });
+  chrome.storage.onChanged.addListener((changes, area) =&gt; {
+    if (area === "local" &amp;&amp; changes[KEY]) htmlMode = !!changes[KEY].newValue;
+  });
+
+  function selectionToHtml(sel) {
+    const box = document.createElement("div");
+    for (let i = 0; i &lt; sel.rangeCount; i++) {
+      box.appendChild(sel.getRangeAt(i).cloneContents());
+    }
+    return box.innerHTML;
+  }
+
+  function toast(msg) {
+    const el = document.createElement("div");
+    el.textContent = msg;
+    el.style.cssText =
+      "position:fixed;right:16px;bottom:16px;z-index:2147483647;padding:8px 12px;" +
+      "background:#d93025;color:#fff;font:13px/1.4 sans-serif;border-radius:6px;" +
+      "box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none;";
+    (document.documentElement || document.body).appendChild(el);
+    setTimeout(() =&gt; el.remove(), 1200);
+  }
+
+  window.addEventListener(
+    "copy",
+    (e) =&gt; {
+      if (!htmlMode) return; // OFF: ブラウザ標準のコピーに任せる
+
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+
+      const html = selectionToHtml(sel);
+      if (!html) return;
+
+      e.clipboardData.setData("text/plain", html);
+      e.preventDefault();
+      e.stopImmediatePropagation(); // ページ側のcopy処理による上書きを防ぐ
+      if (window === window.top) toast("HTMLタグ付きでコピーしました");
+    },
+    true
+  );
+})();
+</pre>
+<h5 id="backgroundjs">【background.js】</h5>
+<pre>const KEY = "htmlMode";
+
+async function getMode() {
+  const r = await chrome.storage.local.get(KEY);
+  return !!r[KEY];
+}
+
+async function render(on) {
+  await chrome.action.setBadgeText({ text: on ? "HTML" : "" });
+  await chrome.action.setBadgeBackgroundColor({ color: "#d93025" });
+  await chrome.action.setTitle({
+    title: on ? "HTMLコピー: ON（クリックで通常コピーに戻す）" : "HTMLコピー: OFF（クリックでHTMLコピーに切替）"
+  });
+}
+
+async function toggle() {
+  const next = !(await getMode());
+  await chrome.storage.local.set({ [KEY]: next });
+  await render(next);
+}
+
+chrome.action.onClicked.addListener(toggle);
+chrome.commands.onCommand.addListener((cmd) =&gt; {
+  if (cmd === "toggle-html-copy") toggle();
+});
+
+chrome.runtime.onInstalled.addListener(async () =&gt; render(await getMode()));
+chrome.runtime.onStartup.addListener(async () =&gt; render(await getMode()));
+</pre>
+<h5 id="icons">【icons】</h5>
+<p>&lt;icon16.png&gt;</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261124/20261124092528.png" width="16" height="16" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p>&lt;icon48.png&gt;</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261124/20261124092521.png" width="48" height="48" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p>&lt;icon128.png&gt;</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261124/20261124092512.png" width="128" height="128" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a class="link-card" href="https://ok2nd.github.io/sitemap/hatena-sitemap-table.html?search=Chrome" target="_blank" rel="noopener noreferrer"><span class="lc-body"><span class="lc-title">晴歩雨描：記事一覧</span><span class="lc-desc"></span><span class="lc-site">ok2nd.github.io</span></span></a></p>
+<p><a class="link-card has-thumb" href="101312.html"><span class="lc-body"><span class="lc-title">JavaScript）HTMLテキストから「HTMLタグの属性を除去するWebツール」作成。</span><span class="lc-desc">以前に、「 HTML&lt;table&gt;から不要なタグや属性を除去するWebツール 」を作成した。 今回、HTMLテキストから「 HTMLタグの（…</span><span class="lc-site">晴歩雨描 · <time>2026-11-24</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261124/20261124100758.png" alt="" loading="lazy"></span></a></p></div></article>
+</body>
+</html>

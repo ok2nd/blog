@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaflet＋eBird）「野鳥観察マップ：半径2km～50km＋任意の1か月」アプリ作成。 - 晴歩雨描</title>
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>Leaflet＋eBird）「野鳥観察マップ：半径2km～50km＋任意の1か月」アプリ作成。</h1><p class="meta">2026-12-03 · <a href="../../../../category/c38.html">野鳥</a> <a href="../../../../category/c21.html">地図・マップ</a></p><div class="entry-body"><p>以前にeBirdのAPIを使って、「野鳥観察マップ：半径2km～50km＋<em>過去1～4週間以内</em>」アプリ作成を作成した。</p>
+<p><a class="link-card has-thumb" href="../../07/20/100726.html"><span class="lc-body"><span class="lc-title">Leaflet＋eBird）「野鳥観察マップ：半径2km～50km＋過去1～4週間以内」アプリ作成。InfinityFree。Leaflet都道府県境界表示。</span><span class="lc-desc">以前に、 eBirdのAPI を使って、「野鳥観察マップ（日本地図）」アプリを作成した。 今回、別バージョンを作成。マップはLeafletを…</span><span class="lc-site">晴歩雨描 · <time>2026-07-20</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260721/20260721095927.jpg" alt="" loading="lazy"></span></a></p>
+<p>この時のアプリは、現在から過去の7日間、14日間、21日間、28日間に観察された野鳥を検索するものだった。</p>
+<p>今回、<em>過去1年の任意の1か月間に観察された野鳥を検索するバージョンを作成。</em>Claudeで作成。</p>
+<p><em><span style="color: rgb(255, 0, 0);">※ リクエスト数が増えてeBirdサーバーに負荷がかかるので、URLは非公開とする。</span></em></p>
+<p>画面イメージだけ、貼り付けておく。</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261203/20261203142554.png" width="1052" height="667" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<h5 id="-期間指定版で作り替えが必要だった件">■ 期間指定版で、作り替えが必要だった件</h5>
+<p><code>obs/geo/recent</code> は過去30日までしか遡れない。そのため、日付を指定して取れる履歴API（<code>data/obs/{地域}/historic/{年}/{月}/{日}</code>）に切り替えた。このAPIは地域と日付の単位でしか取れず、座標や地点での検索はできない。</p>
+<p>処理の流れは次のとおりである。</p>
+<ol>
+<li>周辺のホットスポットから市区町村コードを特定する。</li>
+<li>「市区町村 × 期間内の各日」のデータを取得する。</li>
+<li>中心から半径内の記録だけに絞り、「地点 × 種」ごとに期間内の最新1件にまとめる。</li>
+</ol>
+<p>以前の2段階取得（地点ごとの追加取得）は不要になったため廃止した。</p>
+<h5 id="-その他注意点">■ その他注意点</h5>
+<p><strong>キャッシュ</strong>: 取得結果は<code>cache</code> フォルダに6時間保存し、半径を変えた再検索などを高速化する。フォルダが作れないサーバーでも、キャッシュなしで動く。</p>
+<p><a class="link-card has-thumb" href="../../03/23/145310.html"><span class="lc-body"><span class="lc-title">Leaflet）eBirdのAPIを使って、「最近観察された珍鳥マップ」アプリ作成。InfinityFree。</span><span class="lc-desc">eBird のAPIを使って、最近観察された珍鳥をマップ上に表示するアプリ作成。マップはLeafletを使用。Claude使用。 【後日記載…</span><span class="lc-site">晴歩雨描 · <time>2026-03-23</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260323/20260323145131.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../../2021/11/03/125741.html"><span class="lc-body"><span class="lc-title">世界最大の野鳥観察データベース（図鑑）「eBird」の日本語版「eBird Japan」公開。「Merlin野鳥識別」の野鳥名前検索レベル高い。</span><span class="lc-desc">世界最大の野鳥観察データベース「eBird」の日本語版「eBird Japan」が公開された。 「eBird」は、インターネットを介して世界…</span><span class="lc-site">晴歩雨描 · <time>2021-11-03</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20211103/20211103125412.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../../2025/07/04/110511.html"><span class="lc-body"><span class="lc-title">Leaflet地図：任意の場所を中心とした任意の半径の円を描く。</span><span class="lc-desc">Leafletで、任意の場所を中心とした円を描くWebページを作成。 ≪ 円作成＆距離測定マップ ≫ https://ok2nd.githu…</span><span class="lc-site">晴歩雨描 · <time>2025-07-04</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20250704/20250704110050.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../../2024/11/24/144258.html"><span class="lc-body"><span class="lc-title">モニタリングサイト1000「シギ・チドリ類調査速報」。国立国会図書館デジタルコレクション。Leaflet地図。</span><span class="lc-desc">「 国立国会図書館デジタルコレクション 」のホームページに、『 モニタリングサイト1000 シギ・チドリ類調査春期速報 』というのがある。 …</span><span class="lc-site">晴歩雨描 · <time>2024-11-24</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20241124/20241124143332.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../../2024/03/06/221605.html"><span class="lc-body"><span class="lc-title">Leaflet地図：ZooPicker探鳥地（野鳥撮影地）マップを作成。CSV使用。</span><span class="lc-desc">先程、ZooPicker探鳥地（野鳥撮影地）全国版Googleマイマップを作成した。 今回、同じデータを使って、Leaflet地図を作成した…</span><span class="lc-site">晴歩雨描 · <time>2024-03-06</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20240306/20240306221307.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../../2021/08/31/180431.html"><span class="lc-body"><span class="lc-title">神戸近辺（関西）の野鳥撮影地（探鳥地）マップ作成。Leaflet使用。</span><span class="lc-desc">神戸近辺で野鳥撮影した場所のマップを作成。 ≪神戸近辺の野鳥撮影地≫ 地図データを扱うJavaScript ライブラリ「Leaflet」を使…</span><span class="lc-site">晴歩雨描 · <time>2021-08-31</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20210831/20210831175646.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../../2020/12/03/114949.html"><span class="lc-body"><span class="lc-title">関西地方のZooPicker探鳥地（野鳥撮影地）Googleマイマップ作成。</span><span class="lc-desc">「 ZooPicker 」の探鳥地ページには、その場所で見られる野鳥の一覧が載っている。 関西地方の「 ZooPicker 」探鳥地のGoo…</span><span class="lc-site">晴歩雨描 · <time>2020-12-03</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20201203/20201203111555.jpg" alt="" loading="lazy"></span></a></p>
+<p><a class="link-card has-thumb" href="../../07/22/174050.html"><span class="lc-body"><span class="lc-title">無料WebホスティングサーバーInfinityFree、x10HostingにおけるPHP並行リクエストcurl_multi_exec() 制限。</span><span class="lc-desc">無料Webホスティングサーバー InfinityFree と x10Hosting は共に無料枠でPHP並行リクエストを強く制限しているが、…</span><span class="lc-site">晴歩雨描 · <time>2026-07-22</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260722/20260722174026.jpg" alt="" loading="lazy"></span></a></p></div></article>
+</body>
+</html>

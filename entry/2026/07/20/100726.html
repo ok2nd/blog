@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leaflet）eBirdのAPIを使って、「野鳥観察マップ（日本地図）」アプリ作成（２）。InfinityFree。Leaflet都道府県境界表示。 - 晴歩雨描</title>
+<title>Leaflet＋eBird）「野鳥観察マップ：半径2km～50km＋過去1～4週間以内」アプリ作成。InfinityFree。Leaflet都道府県境界表示。 - 晴歩雨描</title>
 <link rel="stylesheet" href="../../../../style.css">
 </head>
 <body>
-<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>Leaflet）eBirdのAPIを使って、「野鳥観察マップ（日本地図）」アプリ作成（２）。InfinityFree。Leaflet都道府県境界表示。</h1><p class="meta">2026-07-20 · <a href="../../../../category/c38.html">野鳥</a> <a href="../../../../category/c9.html">サイエンス・物理・宇宙</a> <a href="../../../../category/c42.html">＜AI＞</a> <a href="../../../../category/c21.html">地図・マップ</a></p><div class="entry-body"><p>以前に、<em>eBirdのAPI</em>を使って、「野鳥観察マップ（日本地図）」アプリを作成した。</p>
-<p><a class="link-card has-thumb" href="../../03/24/151201.html"><span class="lc-body"><span class="lc-title">Leaflet）eBirdのAPIを使って、「野鳥観察マップ（日本地図）」アプリ作成。InfinityFree。</span><span class="lc-desc">eBird のAPIを使って、「野鳥観察マップ（日本地図）」アプリを作成した。マップはLeafletを使用。Claude使用。 【後日記載】…</span><span class="lc-site">晴歩雨描 · <time>2026-03-24</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260324/20260324145213.jpg" alt="" loading="lazy"></span></a></p>
+<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>Leaflet＋eBird）「野鳥観察マップ：半径2km～50km＋過去1～4週間以内」アプリ作成。InfinityFree。Leaflet都道府県境界表示。</h1><p class="meta">2026-07-20 · <a href="../../../../category/c38.html">野鳥</a> <a href="../../../../category/c9.html">サイエンス・物理・宇宙</a> <a href="../../../../category/c42.html">＜AI＞</a> <a href="../../../../category/c21.html">地図・マップ</a></p><div class="entry-body"><p>以前に、<em>eBirdのAPI</em>を使って、「野鳥観察マップ（日本地図）」アプリを作成した。</p>
+<p><a class="link-card has-thumb" href="../../03/24/151201.html"><span class="lc-body"><span class="lc-title">Leaflet＋eBird）「野鳥観察マップ：特定の野鳥名＋期間1月」アプリ作成。InfinityFree。</span><span class="lc-desc">eBird のAPIを使って、「野鳥観察マップ（日本地図）」アプリを作成した。マップはLeafletを使用。Claude使用。 【後日記載】…</span><span class="lc-site">晴歩雨描 · <time>2026-03-24</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260324/20260324145213.jpg" alt="" loading="lazy"></span></a></p>
 <p>今回、別バージョンを作成。マップはLeafletを使用。Claude使用。</p>
 <h5 id="-野鳥観察マップ-">《 野鳥観察マップ 》</h5>
 <p><em><span style="color: #ff0000;">※ eBirdの仕様として、今使っている /v2/data/obs/geo/recent（周辺の最近の観察記録を取得するエンドポイント）は、1回のリクエストで、地域内での、各種の"最新1件"の観察記録のみを返す設計になっている。同じ種が範囲内の複数の地点で見られていたとしても、eBird側がすでに「一番新しい1件」だけに絞り込んだ状態でデータを返してくる。つまり、今回のこのアプリでは、複数地点で同じ野鳥が見つかっていても、最新の1地点でしか、その野鳥名は表示されない。地点毎に、地点専用のエンドポイント/v2/data/obs/{locId}/recent を</span></em><em><span style="color: #ff0000;">再度リクエストする方式の別バージョンを作成したが、リクエスト数が増えてeBirdサーバーに負荷がかかるので、非公開とする。</span></em></p>
 <p><em><span style="color: rgb(255, 0, 0);">※【補足】レンタルサーバーでは、PHPのcurl_multi系関数は大量の同時リクエストによる制限に引っかかる事がある。<br>非公開版は、レンタルサーバー用とローカルPC用と2種類作成した。</span></em><br><em><span style="color: rgb(255, 0, 0);">ローカルPHP環境ではcurl_multi系の関数すべて揃っている前提で、処理を単純化して速度を優先している。</span></em></p>
 <p><a class="link-card has-thumb" href="../22/174050.html"><span class="lc-body"><span class="lc-title">無料WebホスティングサーバーInfinityFree、x10HostingにおけるPHP並行リクエストcurl_multi_exec() 制限。</span><span class="lc-desc">無料Webホスティングサーバー InfinityFree と x10Hosting は共に無料枠でPHP並行リクエストを強く制限しているが、…</span><span class="lc-site">晴歩雨描 · <time>2026-07-22</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260722/20260722174026.jpg" alt="" loading="lazy"></span></a></p>
-<p>《 「野鳥観察マップ」アプリ 》</p>
-<p><a href="https://ok2nd.great-site.net/ebird/recently/map.php" target="_blank">https://ok2nd.great-site.net/ebird/recently/map.php</a></p>
+<p><em><span style="color: rgb(255, 0, 0);">※ eBirdサーバーに負荷がかかるので、URLは非公開とする。</span></em></p>
 <p>初期画面。<em>都道府県境界</em>を重ねて表示。</p>
 <p><span style="color: #dd830c;">［補足］都道府県境界は、「地球地図日本」を元にしたオープンデータ（dataofjapan/land）の都道府県境界GeoJSONを使用。そのままだと13MBもあったので、線の形はほぼ保ったまま約157KB（元の約1.2%）まで軽量化した「pref_boundaries.geojson」を使用。</span></p>
 <p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260721/20260721100033.jpg" width="932" height="590" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>

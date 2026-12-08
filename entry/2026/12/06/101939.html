@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaflet＋eBird）「野鳥観察マップ：特定の野鳥名＋期間1年」アプリ作成。 - 晴歩雨描</title>
+<link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+<p class="site-nav"><a href="../../../../index.html">← 晴歩雨描</a></p><article><h1>Leaflet＋eBird）「野鳥観察マップ：特定の野鳥名＋期間1年」アプリ作成。</h1><p class="meta">2026-12-06 · <a href="../../../../category/c38.html">野鳥</a> <a href="../../../../category/c21.html">地図・マップ</a> <a href="../../../../category/c42.html">＜AI＞</a></p><div class="entry-body"><p>以前に、eBirdのAPIを使って、「野鳥観察マップ：<em>特定の野鳥名＋期間1月</em>」アプリを作成した。</p>
+<p><a class="link-card has-thumb" href="../../03/24/151201.html"><span class="lc-body"><span class="lc-title">Leaflet＋eBird）「野鳥観察マップ：特定の野鳥名＋期間1月」アプリ作成。InfinityFree。</span><span class="lc-desc">eBird のAPIを使って、「野鳥観察マップ（日本地図）」アプリを作成した。マップはLeafletを使用。Claude使用。 【後日記載】…</span><span class="lc-site">晴歩雨描 · <time>2026-03-24</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20260324/20260324145213.jpg" alt="" loading="lazy"></span></a></p>
+<p>前回作成したのは「野鳥の名前を入れて、直近1年以内の任意の30日間を指定して観察記録を検索し、観察記録があれば日本地図に表示する。」だった。</p>
+<p>今回のバージョンは、過去1年間の観察記録を取得し、マーカーに月の数字を表示する。マーカークリックで地点名と観察記録を表示する。</p>
+<p>【仕様補足】</p>
+<ul>
+<li>過去1年の取得: 直近30日は1回のリクエストで、それ以前は6日ずつに分けて最大4並列で取得。</li>
+<li>マーカーは丸い番号付きで、色は季節ごとに分けする。</li>
+<li>検索結果が表示されている状態で「💾 保存」を押すと、ebird_種コード_日付.json がダウンロードされる。</li>
+<li>ファイルには、種名と種コード、観察期間、保存日時、地点ごとの全記録（日付・羽数）が入る。</li>
+<li>「📂 読込」ボタンから選ぶか、地図にJSONファイルをドラッグ＆ドロップすると、同じ色付き・月番号付きのマーカーで表示される。</li>
+<li>検索結果は、都度違う。eBirdサーバーの状況（混雑や回数制限など）により、内部的にタイムアウトエラーなどが発生するため。eBirdサーバーの実行時間の上限などもある。</li>
+</ul>
+<p><em><span style="color: rgb(255, 0, 0);">※ eBirdサーバーに負荷がかかるので、URLは非公開とする。</span></em></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261206/20261206100957.png" width="959" height="642" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261206/20261206100959.png" width="959" height="642" loading="lazy" title="" class="hatena-fotolife" itemprop="image"></p>
+<p><a class="link-card" href="https://ok2nd.github.io/sitemap/hatena-sitemap-table.html?search=ebird" target="_blank" rel="noopener noreferrer"><span class="lc-body"><span class="lc-title">晴歩雨描：記事一覧</span><span class="lc-desc"></span><span class="lc-site">ok2nd.github.io</span></span></a></p>
+<p><a class="link-card has-thumb" href="../03/143813.html"><span class="lc-body"><span class="lc-title">Leaflet＋eBird）「野鳥観察マップ：半径2km～50km＋任意の1か月」アプリ作成。</span><span class="lc-desc">以前にeBirdのAPIを使って、「野鳥観察マップ：半径2km～50km＋ 過去1～4週間以内 」アプリ作成を作成した。 この時のアプリは、…</span><span class="lc-site">晴歩雨描 · <time>2026-12-03</time></span></span><span class="lc-thumb"><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/a/art2nd/20261203/20261203142554.png" alt="" loading="lazy"></span></a></p></div></article>
+</body>
+</html>
